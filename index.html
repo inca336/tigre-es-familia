@@ -6078,6 +6078,15 @@ async function lbRpc(fn,args){
   }catch(e){ return {ok:false,error:"red",msg:"Sin conexión con el servidor. Revisá tu internet."}; }
   finally{ clearTimeout(t); }
 }
+/* Contador de visitas (invisible): una llamada al abrir el juego. No manda ningún dato de la persona ni del aparato; el servidor solo suma 1
+   al día. "dispositivos" suma 1 la primera vez que ese aparato abre el juego en el día (se sabe con una marca de fecha en el propio aparato). */
+(function lbVisita(){ try{
+  if(/[?&]sinvisita\b/.test(location.search)||location.protocol==="file:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+  let ss=null; try{ ss=sessionStorage.getItem("tef_v_s"); }catch(e){} if(ss) return;
+  try{ sessionStorage.setItem("tef_v_s","1"); }catch(e){}
+  const hoy=new Date().toISOString().slice(0,10); const ult=lbGet("tef_v_d"); const nuevo=ult!==hoy; if(nuevo) lbSet("tef_v_d",hoy);
+  setTimeout(()=>{ try{ fetch(LB_URL+"/rest/v1/rpc/lb_visita",{method:"POST",headers:{"Content-Type":"application/json","apikey":LB_KEY},body:JSON.stringify({p_nuevo:nuevo}),keepalive:true}).catch(()=>{}); }catch(e){} },2500);
+}catch(e){} })();
 function lbEntrar(r){
   LB.token=r.token; LB.user=r.user; LB.stats=r.stats; LB.offline=false;
   lbSet("tigre_lb_token",r.token); lbSet("tigre_lb_user",r.user); lbSet("tigre_lb_stats",JSON.stringify(r.stats||null));
