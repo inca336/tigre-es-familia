@@ -4,7 +4,7 @@
    - Tipografías de Google y fotos de 1902historiatigre.com: se guardan al verlas (poco espacio) para que se vean sin internet.
    - Supabase (cuenta, clasificación) NO se toca: necesita internet.
    Para forzar que todos limpien la copia guardada, subir el número de VERSION. */
-const VERSION = 'tef-v5';
+const VERSION = 'tef-v6';
 const EXT = 'tef-ext-v1';
 const EXT_MAX = 60;
 const BASE = self.registration.scope;
